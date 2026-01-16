@@ -2,7 +2,7 @@
 pragma solidity ^0.8.13;
 
 import {CredibleTestWithBacktesting} from "credible-std/CredibleTestWithBacktesting.sol";
-import {BacktestingTypes} from "credible-std/BacktestingTypes.sol";
+import {BacktestingTypes} from "credible-std/utils/BacktestingTypes.sol";
 
 import {VaultV2CapsAndAccountingAssertions} from "../../src/VaultV2CapsAndAccountingAssertions.a.sol";
 
@@ -18,8 +18,8 @@ contract MorphoV2Backtest is CredibleTestWithBacktesting {
         BacktestingTypes.BacktestingResults memory results = executeBacktest(
             BacktestingTypes.BacktestingConfig({
                 targetContract: 0xb576765fB15505433aF24FEe2c0325895C559FB2,
-                endBlock: 20000000,
-                blockRange: 200,
+                endBlock: 24241608,
+                blockRange: 500,
                 assertionCreationCode: type(VaultV2CapsAndAccountingAssertions).creationCode,
                 assertionSelector: VaultV2CapsAndAccountingAssertions.assertTotalAssetsConservative.selector,
                 rpcUrl: rpcUrl,
@@ -32,3 +32,4 @@ contract MorphoV2Backtest is CredibleTestWithBacktesting {
         require(results.assertionFailures == 0, "backtest_failures");
     }
 }
+

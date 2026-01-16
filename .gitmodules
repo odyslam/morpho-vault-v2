@@ -16,3 +16,6 @@
 [submodule "lib/morpho-blue"]
 	path = lib/morpho-blue
 	url = https://github.com/morpho-org/morpho-blue
+[submodule "lib/credible-std"]
+	path = lib/credible-std
+	url = https://github.com/phylaxsystems/credible-std
