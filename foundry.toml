@@ -6,6 +6,12 @@ bytecode_hash = "none"
 evm_version = "cancun"
 dynamic_test_linking = true
 
+[profile.assertions]
+src = "assertions/src"
+test = "assertions/test"
+out = "out-assertions"
+cache_path = "cache-assertions"
+
 [profile.default.fmt]
 wrap_comments = true
 
